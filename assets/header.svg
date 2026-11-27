@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1220"/>
+      <stop offset="1" stop-color="#101A2E"/>
+    </linearGradient>
+    <linearGradient id="line" x1="0" x2="1">
+      <stop offset="0" stop-color="#3DDCFF"/>
+      <stop offset="1" stop-color="#7C83FF"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#FFFFFF" stroke-opacity=".05"/>
+    </pattern>
+    <style>
+      .name { font: 700 64px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #EAF2FF; }
+      .role { font: 400 26px 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #9FB3D1; }
+      .code { font: 500 20px 'Cascadia Code', Consolas, 'Courier New', monospace; fill: #3DDCFF; }
+      .cursor { animation: blink 1s steps(1) infinite; }
+      .trace { stroke-dasharray: 900; stroke-dashoffset: 900; animation: draw 3s ease-out forwards; }
+      .node { opacity: 0; animation: pop .4s ease-out forwards; }
+      @keyframes blink { 50% { opacity: 0; } }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+      @keyframes pop { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .cursor, .trace, .node { animation: none; opacity: 1; stroke-dashoffset: 0; } }
+    </style>
+  </defs>
+  <rect width="1200" height="320" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="20" fill="url(#grid)"/>
+  <path class="trace" d="M760 250 H860 L900 210 H980 L1020 170 H1100 M900 210 V120 H960 M1020 170 V80 H1110" fill="none" stroke="url(#line)" stroke-width="3" stroke-linecap="round"/>
+  <circle class="node" style="animation-delay:.6s" cx="960" cy="120" r="7" fill="#3DDCFF"/>
+  <circle class="node" style="animation-delay:1.2s" cx="1110" cy="80" r="7" fill="#7C83FF"/>
+  <circle class="node" style="animation-delay:1.8s" cx="1100" cy="170" r="7" fill="#3DDCFF"/>
+  <text x="72" y="130" class="name">Sergio Quiroz</text>
+  <text x="72" y="178" class="role">Software Engineer · ERP, mobile and automation</text>
+  <text x="72" y="238" class="code">$ build --things-that-last<tspan class="cursor">▌</tspan></text>
+</svg>
